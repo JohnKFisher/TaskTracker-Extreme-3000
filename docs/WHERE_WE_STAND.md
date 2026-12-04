@@ -9,12 +9,14 @@ TaskTracker Extreme 3000
 - Current build number: `50`
 
 ## Overall Status
-Working personal-use Tauri desktop app with a revisioned local/shared JSON data model, secure Desk365 credential storage, explicit shared-storage status reporting, and a checked-in deterministic version/build workflow. The v2.13.0 build 50 Public candidate has been allocated from a clean committed source tree; signing, notarization, stapling, verification, and delivery qualification are in progress. The earlier build 49 passed distribution checks but lacked a complete source digest. Since 2.7.0 the app has gained bounded periodic reconciliation that removes deleted and trashed Desk365 tickets from the list, a Newest/A–Z ticket sort toggle, a third Notes section (Short-Term), and fixes for two per-machine preferences that were never actually being persisted.
+Working personal-use Tauri desktop app with a revisioned local/shared JSON data model, secure Desk365 credential storage, explicit shared-storage status reporting, and a checked-in deterministic version/build workflow. The v2.13.0 build 50 Public app and DMG passed signing, Apple notarization, stapling, independent verification, and Gatekeeper assessment from a clean committed source snapshot with matching pre-build and post-build digests. Permanent external storage and Homegrown Apps delivery remain pending owner Finder operations because the remote shell lacks macOS privacy access to those locations. Since 2.7.0 the app has gained bounded periodic reconciliation that removes deleted and trashed Desk365 tickets from the list, a Newest/A–Z ticket sort toggle, a third Notes section (Short-Term), and fixes for two per-machine preferences that were never actually being persisted.
 
 ## Current Public Candidate
-- Candidate output: `~/Development/Validation/TaskTracker-Public-v2.13.0-build50/`
-- Build 50 is reserved and is being qualified from its committed source snapshot; do not reuse its number.
-- Following successful artifact verification, deliver the app to Homegrown Apps under the stable filename `TaskTracker Extreme 3000.app`, preserving the previous app in permanent build storage first. The owner will accept it through normal use.
+- Candidate evidence: `~/Development/Validation/TaskTracker-Public-v2.13.0-build50/`
+- Source commit: `c7b5c2fb25ca5b47254f7c301170b60e6e75f57f`; source tree clean; SHA-256 `fca705152a04f309a8c86b0b40a0355b523db7feef23301608dae85362226038`.
+- App and DMG passed the Public verifier. Build record, toolchain record, Apple submissions, and verifier JSON are in the candidate folder.
+- Copy the full candidate into external `Development/Builds`, archive the current Homegrown Apps app there before replacing it, then publish as the stable filename `TaskTracker Extreme 3000.app`. The owner will accept it through normal use.
+- See `docs/BUILD_2.13.0_50_QUALIFICATION.md` for exact evidence, IDs, artifact checksum, and remaining delivery steps.
 - The last recorded runtime-accepted app remains v2.12.0 (build 47) until the owner accepts build 50.
 
 ## What Works Now
@@ -105,7 +107,7 @@ Working personal-use Tauri desktop app with a revisioned local/shared JSON data 
 - GCS service account key grants write access to the bucket; protect the key file like a password
 
 ## Recommended Next Priorities
-1. Complete build 50 Public qualification, preserve the prior Homegrown Apps app in the external Builds archive, deliver the stable-name app, and obtain owner runtime acceptance through normal use; do not create a GitHub Release
+1. Complete the owner Finder copy to permanent Builds storage, preserve the current Homegrown Apps app in the rollback folder, deliver build 50 under its stable filename, and accept it through normal use; do not create a GitHub Release
 2. Update every syncing machine to 2.13.0 before relying on Short-Term notes — older builds drop the new field when they save
 3. Smoke-test GCS sync end-to-end: configure credentials, run migrate, verify tasks appear on a second machine
 4. Smoke-test the update check banner on a machine running an older build
@@ -113,5 +115,8 @@ Working personal-use Tauri desktop app with a revisioned local/shared JSON data 
 6. Confirm multi-machine sync behavior on two real machines sharing the same cloud-synced folder
 7. Evaluate whether notes should move from a single shared blob to per-section or per-note storage to reduce conflict surface
 
+## Deferred Review Items
+- **Dependabot dependency alerts:** GitHub reported 14 alerts on the default branch on 2026-12-04 (2 high, 7 moderate, 5 low). Review these separately from Stage 6D; no dependency updates or alert remediation were included here.
+
 ## Most Recent Durable Known-Good Anchor
-v2.12.0 (build 47) — merged 2026-09-02. Everything in v2.7.0 plus the bounded periodic reconcile that removes deleted and trashed Desk365 tickets from the list. This remains the last owner/runtime-accepted build. The v2.13.0 build 49 Public artifact has passed distribution qualification, but the changed Notes and ticket-sort behavior and fresh-account runtime have not yet been accepted by the owner.
+v2.12.0 (build 47) — merged 2026-09-02. Everything in v2.7.0 plus the bounded periodic reconcile that removes deleted and trashed Desk365 tickets from the list. This remains the last owner/runtime-accepted build. Build 50 has passed distribution qualification; normal-use owner acceptance is pending Homegrown Apps delivery.

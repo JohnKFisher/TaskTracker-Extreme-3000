@@ -104,6 +104,28 @@ Run the category verifier on both final artifacts. Each evidence file must be ne
 
 The app checks cover bundle identity/version/build, universal architectures, the pinned Developer ID identity and Team ID, Hardened Runtime, secure timestamps, absence of unexpected entitlements or sandboxing, strict nested signatures, app stapling, and Gatekeeper assessment. The DMG checks additionally cover UDIF integrity, image signing/stapling/Gatekeeper assessment, and the expected enclosed app. A successful build or notarization request alone is not a pass. Save the two local request IDs, both Apple submission IDs, service evidence, and verifier JSON with the candidate. After all checks pass, the qualified app may be delivered to Homegrown Apps for normal owner runtime acceptance. Do not create a GitHub Release as part of this process.
 
+Prepare a stable-filename app copy for Homegrown Apps and verify that the copy still has its signature, staple, and Gatekeeper acceptance:
+
+```sh
+PUBLICATION_APP="$OUT/Publication/${APP_NAME}.app"
+if [ -e "$PUBLICATION_APP" ]; then
+  echo "Refusing to overwrite $PUBLICATION_APP" >&2
+  exit 1
+fi
+mkdir -p "$OUT/Publication"
+/usr/bin/ditto "$FINAL_APP" "$PUBLICATION_APP"
+"$VERIFY" --manifest "$OUT/Manifests/Public-App.json" \
+  --evidence "$OUT/Evidence/Publication-App-verification.json" "$PUBLICATION_APP"
+```
+
+Retain the full candidate folder, including `Final/`, `Publication/`, `Manifests/`, and `Evidence/`, at the established external build store when accessible:
+
+```text
+/Volumes/5TB External/Development/Builds/TaskTracker-Public-v<version>-build<build>/
+```
+
+If the remote execution context receives `Operation not permitted` for external storage or the Homegrown Apps iCloud folder, complete these file operations in Finder. Do not grant broader system permissions to the remote runner.
+
 The first Stage 6D build 49 record identifies commit `055ff1e` as its base and marks the working tree dirty; it also records that no pre-build source digest was captured. This limits exact source provenance for this candidate. The public builder now captures source-tree SHA-256 before and after compilation and refuses to continue if source changes during the build. The existing signed artifacts retain their recorded distribution qualification, but the missing initial digest cannot be reconstructed after the fact.
 
 App Store verification is not part of this lane. If the project later gains developer-only application features or an App Store target, define and qualify those category-specific policies before shipping them.
@@ -116,13 +138,15 @@ The `/Applications/Homegrown Apps` item is a Finder alias to the Homegrown Apps 
 
 Before replacing the published copy:
 
-1. Confirm the current Homegrown Apps bundle is downloaded locally. If Finder offers **Download Now**, wait for it to finish.
-2. In Finder, use **Copy** and **Paste** to preserve the existing `TaskTracker Extreme 3000.app` in the build 50 archive at `/Volumes/5TB External/Development/Builds/TaskTracker Extreme 3000/Public/v2.13.0-build50/Rollback/`. Do not drag the old app out of iCloud Drive; dragging can remove the original from iCloud on all devices.
-3. Verify the rollback copy exists and has the same bundle identifier, marketing version, build number, and contents as the current Homegrown Apps copy. Record any pre-existing signature limitations. Keep the current published copy in place if the rollback copy cannot be preserved and checked.
-4. Quit TaskTracker. Copy the qualified `Final/TaskTracker Extreme 3000 v2.13.0 build50.app` into Homegrown Apps, rename it to the stable `TaskTracker Extreme 3000.app`, and confirm Finder's replace prompt. Wait for iCloud to finish syncing the new app.
-5. Run `sidelark-verify` on the installed stable path with the build 50 Public app manifest. Only then use the app normally to accept its runtime behavior.
+1. Copy the complete candidate folder from `~/Development/Validation/TaskTracker-Public-v<version>-build<build>/` to the external build store path above. Check the copied DMG against the recorded SHA-256 in the qualification record.
+2. Confirm the current Homegrown Apps bundle is downloaded locally. If Finder offers **Download Now**, wait for it to finish. Finder's iCloud Status column can confirm the transfer state; see [Apple's guide to iCloud Drive status](https://support.apple.com/en-gb/guide/mac-help/mchlc994344b/mac).
+3. In Finder, use **Copy** and **Paste** to preserve the existing `TaskTracker Extreme 3000.app` in `<candidate>/Rollback/`. Do not drag the old app out of iCloud Drive; Apple documents that this removes the original from iCloud on all devices ([copying items in iCloud Drive](https://support.apple.com/en-gb/guide/mac-help/-mchl1a02d711/mac)). Verify the rollback copy exists and record its bundle identifier, marketing version, build number, contents, and any pre-existing signature limitations. If the original had a valid strict signature, verify that the archive still passes. Keep the current published copy in place if the rollback copy cannot be preserved and checked.
+4. Quit TaskTracker. Copy the verified `Publication/TaskTracker Extreme 3000.app` into Homegrown Apps and confirm Finder's replace prompt for the existing stable filename. Wait for iCloud to finish syncing the new app.
+5. Run `sidelark-verify` on the installed stable path with the candidate's Public app manifest. Only then use the app normally to accept its runtime behavior.
 
 If publication verification fails, restore the archived application bundle to the stable Homegrown Apps path and verify it there. This rolls back the application bundle only; shared tasks, notes, settings, and integration credentials have separate recovery boundaries. Never reset or migrate those stores as part of app rollback.
+
+The current application includes the Short-Term notes field introduced in 2.13.0. Earlier builds may discard that field when they save notes. If owner testing has saved new Short-Term notes, do not reopen those data with an older rollback build without first preserving and reviewing the notes file.
 
 ## Release and recovery boundaries
 
