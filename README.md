@@ -62,14 +62,17 @@ Useful commands:
 ```bash
 npm run version:check
 npm run version:sync
+npm run version:allocate-build
 npm run version:bump
 ```
 
-`version:check` verifies tracked version fields match `version.json`.
+`version:check` verifies package, lockfile, Cargo, Tauri, and embedded macOS build metadata match `version.json`.
 
 `version:sync` updates tracked version fields from `version.json`.
 
-`version:bump` bumps the patch version and build number.
+`version:allocate-build` increments only the build number while keeping the marketing version.
+
+`version:bump` increments both the patch version and build number. Do not use it when only a new build is needed.
 
 For minor or major version changes, edit `version.json` intentionally, then run:
 
@@ -94,7 +97,7 @@ Release assets use human-readable names and publish one Windows installer plus o
 
 ## macOS Signing And Notarization
 
-macOS release builds are designed to use Developer ID signing, Apple notarization, and stapling in GitHub Actions.
+macOS Public builds can be produced on Cernan through the centralized Developer ID signing, Apple notarization, stapling, and verification path. See [the macOS Public distribution guide](docs/MACOS_PUBLIC_DISTRIBUTION.md). GitHub Actions release workflows remain available for hosted releases.
 
 Add these GitHub repository secrets:
 

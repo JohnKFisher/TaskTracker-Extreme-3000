@@ -1,5 +1,13 @@
 # DECISIONS
 
+## 2026-12-04 — Build macOS Public artifacts through Cernan's centralized distribution path
+Rationale: A normal Tauri universal build does not by itself prove the app has the required Developer ID signature, Hardened Runtime, secure timestamp, notarization ticket, staple, or Gatekeeper acceptance. The Public lane now builds the universal `.app` without Tauri signing, pins a build-specific project attestation and verifier policy, signs and notarizes through the centralized Cernan services, then packages the stapled app into a UDZO image with the existing Applications-folder install affordance. The final app and DMG are independently verified before they are considered distribution-ready. The project's GitHub workflows remain available and unchanged; a version-only build qualification push uses `[skip ci]` so it does not invoke the automatic release workflow.
+Status: approved
+
+## 2026-12-04 — Keep Task Tracker's supported build categories focused
+Rationale: The app has no separate developer-only product features or App Store distribution lane. Internal builds continue to use the existing local development/build workflow. Public builds explicitly disable Tauri WebView developer tools and use the centralized distribution requirements. A separate Development edition should be added only if the project gains a concrete developer-feature set worth shipping.
+Status: approved
+
 ## 2026-04-11 — Use Tauri v2 for the desktop shell
 Rationale: The current app is a cross-platform personal desktop tool and the repo already uses a Tauri v2 structure with a native shell plus web UI. This keeps the app lightweight and avoids Electron-level overhead for a sidebar utility.
 Status: approved

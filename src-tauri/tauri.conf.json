@@ -37,7 +37,9 @@
     ],
     "macOS": {
       "entitlements": null,
-      "signingIdentity": null
+      "hardenedRuntime": true,
+      "signingIdentity": null,
+      "bundleVersion": "49"
     },
     "windows": {
       "nsis": {

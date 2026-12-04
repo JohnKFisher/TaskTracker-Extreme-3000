@@ -6,10 +6,17 @@ TaskTracker Extreme 3000
 ## Current Version / Build
 - Version source of truth: `version.json`
 - Current marketing version: `2.13.0`
-- Current build number: `48`
+- Current build number: `49`
 
 ## Overall Status
-Working personal-use Tauri desktop app with a revisioned local/shared JSON data model, secure Desk365 credential storage, explicit shared-storage status reporting, and a checked-in deterministic version/build workflow. Since 2.7.0 it has gained bounded periodic reconciliation that removes deleted and trashed Desk365 tickets from the list, a Newest/A–Z ticket sort toggle, a third Notes section (Short-Term), and fixes for two per-machine preferences that were never actually being persisted.
+Working personal-use Tauri desktop app with a revisioned local/shared JSON data model, secure Desk365 credential storage, explicit shared-storage status reporting, and a checked-in deterministic version/build workflow. The v2.13.0 build 49 universal macOS Public app and DMG have passed centralized signing, Apple notarization, stapling, strict verification, and Gatekeeper assessment; owner runtime acceptance is pending. Since 2.7.0 the app has gained bounded periodic reconciliation that removes deleted and trashed Desk365 tickets from the list, a Newest/A–Z ticket sort toggle, a third Notes section (Short-Term), and fixes for two per-machine preferences that were never actually being persisted.
+
+## Current Public Candidate
+- Retained app: `~/Development/Validation/TaskTracker-Public-v2.13.0-build49/Final/TaskTracker Extreme 3000 v2.13.0 build49.app`
+- Retained DMG: `~/Development/Validation/TaskTracker-Public-v2.13.0-build49/Final/TaskTracker Extreme 3000 v2.13.0 build49.dmg`
+- Both artifacts are universal (`arm64` and `x86_64`), Developer ID signed, notarized, stapled, and accepted by the local Public verifier and Gatekeeper.
+- Do not install into the owner's production account or replace the Homegrown Apps copy. Follow `docs/MACOS_PUBLIC_DISTRIBUTION.md` for isolated-account owner testing and acceptance.
+- The last runtime-accepted app remains v2.12.0 (build 47) until the owner accepts this candidate.
 
 ## What Works Now
 - Sidebar desktop window with tray behavior, global shortcuts, and a quick-add window
@@ -74,7 +81,7 @@ Working personal-use Tauri desktop app with a revisioned local/shared JSON data 
 
 ## Known Limitations And Trust Warnings
 - Desk365 integration requires a valid Desk365 account, hostname, and API key
-- macOS release builds require Apple Developer signing/notarization secrets; Windows builds are unsigned
+- The hosted GitHub release workflow still depends on its existing signing/notarization secrets; Cernan has a separate qualified centralized Public path. Windows builds are unsigned
 - If a configured sync folder goes offline, shared-data features pause until it is reachable again
 - GCS sync is polling-only; worst-case change visibility is 5 minutes during quiet periods
 - GCS service account key file path is stored in local-settings.json (machine-local, not synced); each machine must configure GCS independently
@@ -99,7 +106,7 @@ Working personal-use Tauri desktop app with a revisioned local/shared JSON data 
 - GCS service account key grants write access to the bucket; protect the key file like a password
 
 ## Recommended Next Priorities
-1. Hand-check the 2.13.0 renderer changes in the running app: three Notes sections load existing text, typing in Short-Term saves, and the ticket Newest/A–Z toggle reorders and survives a restart
+1. Owner-test the v2.13.0 build 49 Public candidate in a separate macOS account with synthetic data, following `docs/MACOS_PUBLIC_DISTRIBUTION.md`; accept it before any Homegrown Apps replacement or GitHub Release
 2. Update every syncing machine to 2.13.0 before relying on Short-Term notes — older builds drop the new field when they save
 3. Smoke-test GCS sync end-to-end: configure credentials, run migrate, verify tasks appear on a second machine
 4. Smoke-test the update check banner on a machine running an older build
@@ -108,4 +115,4 @@ Working personal-use Tauri desktop app with a revisioned local/shared JSON data 
 7. Evaluate whether notes should move from a single shared blob to per-section or per-note storage to reduce conflict surface
 
 ## Most Recent Durable Known-Good Anchor
-v2.12.0 (build 47) — merged 2026-09-02. Everything in v2.7.0 plus the bounded periodic reconcile that removes deleted and trashed Desk365 tickets from the list. This is the last state verified before the 2.13.0 work described above; 2.13.0 itself has passing Rust and version-script tests but its renderer changes have not yet been exercised by hand in the running app.
+v2.12.0 (build 47) — merged 2026-09-02. Everything in v2.7.0 plus the bounded periodic reconcile that removes deleted and trashed Desk365 tickets from the list. This remains the last owner/runtime-accepted build. The v2.13.0 build 49 Public artifact has passed distribution qualification, but the changed Notes and ticket-sort behavior and fresh-account runtime have not yet been accepted by the owner.

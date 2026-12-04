@@ -9,6 +9,9 @@
     "version:check": "node scripts/version-sync.js --check",
     "version:sync": "node scripts/version-sync.js",
     "version:bump": "node scripts/version-bump.js",
+    "version:allocate-build": "node scripts/version-allocate-build.js",
+    "build:macos:public": "node scripts/build-macos-public.js",
+    "package:macos:public": "node scripts/package-macos-public.js",
     "test:version": "node --test test/version-scripts.test.js"
   },
   "keywords": [],
