@@ -9,15 +9,15 @@ TaskTracker Extreme 3000
 - Current build number: `50`
 
 ## Overall Status
-Working personal-use Tauri desktop app with a revisioned local/shared JSON data model, secure Desk365 credential storage, explicit shared-storage status reporting, and a checked-in deterministic version/build workflow. The v2.13.0 build 50 Public app and DMG passed signing, Apple notarization, stapling, independent verification, and Gatekeeper assessment from a clean committed source snapshot with matching pre-build and post-build digests. Permanent external storage and Homegrown Apps delivery remain pending owner Finder operations because the remote shell lacks macOS privacy access to those locations. Since 2.7.0 the app has gained bounded periodic reconciliation that removes deleted and trashed Desk365 tickets from the list, a Newest/A–Z ticket sort toggle, a third Notes section (Short-Term), and fixes for two per-machine preferences that were never actually being persisted.
+Working personal-use Tauri desktop app with a revisioned local/shared JSON data model, secure Desk365 credential storage, explicit shared-storage status reporting, and a checked-in deterministic version/build workflow. The v2.13.0 build 50 Public app and DMG passed signing, Apple notarization, stapling, full strict verification, and Gatekeeper assessment from a clean committed source snapshot with matching pre-build and post-build digests. The app and DMG are retained at `/Volumes/5TB External/Development/Builds/TaskTracker-Public-v2.13.0-build50`. The app is delivered to Homegrown Apps and launches and operates normally on Jemison. Its synchronized copy is accepted only with the documented outer-bundle FinderInfo warning; original artifacts and archives retain full strict verification. A disposable Cernan probe found Finder's local copy clean, but Finder copy and replacement into Homegrown Apps added FinderInfo to the outer and nested code bundles and failed strict verification. The narrow exception rejects this shape; see `Agents Files/follow-ups/stage-7-homegrown-publication-and-retention-investigation.md` before generalizing to other apps. Since 2.7.0 the app has gained bounded periodic reconciliation that removes deleted and trashed Desk365 tickets from the list, a Newest/A–Z ticket sort toggle, a third Notes section (Short-Term), and fixes for two per-machine preferences that were never actually being persisted.
 
 ## Current Public Candidate
 - Candidate evidence: `~/Development/Validation/TaskTracker-Public-v2.13.0-build50/`
 - Source commit: `c7b5c2fb25ca5b47254f7c301170b60e6e75f57f`; source tree clean; SHA-256 `fca705152a04f309a8c86b0b40a0355b523db7feef23301608dae85362226038`.
 - App and DMG passed the Public verifier. Build record, toolchain record, Apple submissions, and verifier JSON are in the candidate folder.
-- Copy the full candidate into external `Development/Builds`, archive the current Homegrown Apps app there before replacing it, then publish as the stable filename `TaskTracker Extreme 3000.app`. The owner will accept it through normal use.
-- See `docs/BUILD_2.13.0_50_QUALIFICATION.md` for exact evidence, IDs, artifact checksum, and remaining delivery steps.
-- The last recorded runtime-accepted app remains v2.12.0 (build 47) until the owner accepts build 50.
+- Build 50 is retained and delivered as the stable filename `TaskTracker Extreme 3000.app`; the owner reports normal launch and operation on Jemison.
+- Its Homegrown Apps copy is accepted only under the central private-delivery metadata warning. The full strict failure on outer-bundle FinderInfo remains explicit.
+- See `docs/BUILD_2.13.0_50_QUALIFICATION.md` for artifact records and Cernan/Jemison evidence limits.
 
 ## What Works Now
 - Sidebar desktop window with tray behavior, global shortcuts, and a quick-add window
@@ -107,7 +107,7 @@ Working personal-use Tauri desktop app with a revisioned local/shared JSON data 
 - GCS service account key grants write access to the bucket; protect the key file like a password
 
 ## Recommended Next Priorities
-1. Complete the owner Finder copy to permanent Builds storage, preserve the current Homegrown Apps app in the rollback folder, deliver build 50 under its stable filename, and accept it through normal use; do not create a GitHub Release
+1. Continue investigating reliable automated replacement of Homegrown Apps and permanent artifact retention; preserve direct launch as the preferred workflow and keep local installation from synced distribution artifacts as a contingency. Do not create a GitHub Release
 2. Update every syncing machine to 2.13.0 before relying on Short-Term notes — older builds drop the new field when they save
 3. Smoke-test GCS sync end-to-end: configure credentials, run migrate, verify tasks appear on a second machine
 4. Smoke-test the update check banner on a machine running an older build
@@ -119,4 +119,4 @@ Working personal-use Tauri desktop app with a revisioned local/shared JSON data 
 - **Dependabot dependency alerts:** GitHub reported 14 alerts on the default branch on 2026-12-04 (2 high, 7 moderate, 5 low). Review these separately from Stage 6D; no dependency updates or alert remediation were included here.
 
 ## Most Recent Durable Known-Good Anchor
-v2.12.0 (build 47) — merged 2026-09-02. Everything in v2.7.0 plus the bounded periodic reconcile that removes deleted and trashed Desk365 tickets from the list. This remains the last owner/runtime-accepted build. Build 50 has passed distribution qualification; normal-use owner acceptance is pending Homegrown Apps delivery.
+v2.13.0 (build 50) — committed and pushed from a clean source snapshot; full strict distribution qualification and permanent archive complete. Owner reports that the delivered Homegrown Apps copy launches and operates normally on Jemison. The synchronized copy is accepted with the explicitly documented outer-bundle FinderInfo warning; original artifacts remain full-strict verified.
