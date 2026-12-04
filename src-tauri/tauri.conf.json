@@ -39,7 +39,7 @@
       "entitlements": null,
       "hardenedRuntime": true,
       "signingIdentity": null,
-      "bundleVersion": "49"
+      "bundleVersion": "50"
     },
     "windows": {
       "nsis": {

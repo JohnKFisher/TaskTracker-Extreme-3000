@@ -102,39 +102,27 @@ Run the category verifier on both final artifacts. Each evidence file must be ne
   --evidence "$OUT/Evidence/Final-DMG-verification.json" "$FINAL_DMG"
 ```
 
-The app checks cover bundle identity/version/build, universal architectures, the pinned Developer ID identity and Team ID, Hardened Runtime, secure timestamps, absence of unexpected entitlements or sandboxing, strict nested signatures, app stapling, and Gatekeeper assessment. The DMG checks additionally cover UDIF integrity, image signing/stapling/Gatekeeper assessment, and the expected enclosed app. A successful build or notarization request alone is not a pass. Save the two local request IDs, both Apple submission IDs, service evidence, and verifier JSON with the candidate. Do not move an artifact into Homegrown Apps or create a GitHub Release until the owner accepts it.
+The app checks cover bundle identity/version/build, universal architectures, the pinned Developer ID identity and Team ID, Hardened Runtime, secure timestamps, absence of unexpected entitlements or sandboxing, strict nested signatures, app stapling, and Gatekeeper assessment. The DMG checks additionally cover UDIF integrity, image signing/stapling/Gatekeeper assessment, and the expected enclosed app. A successful build or notarization request alone is not a pass. Save the two local request IDs, both Apple submission IDs, service evidence, and verifier JSON with the candidate. After all checks pass, the qualified app may be delivered to Homegrown Apps for normal owner runtime acceptance. Do not create a GitHub Release as part of this process.
 
 The first Stage 6D build 49 record identifies commit `055ff1e` as its base and marks the working tree dirty; it also records that no pre-build source digest was captured. This limits exact source provenance for this candidate. The public builder now captures source-tree SHA-256 before and after compilation and refuses to continue if source changes during the build. The existing signed artifacts retain their recorded distribution qualification, but the missing initial digest cannot be reconstructed after the fact.
 
 App Store verification is not part of this lane. If the project later gains developer-only application features or an App Store target, define and qualify those category-specific policies before shipping them.
 
-## Data-safe owner testing
+## Homegrown Apps delivery and owner acceptance
 
-TaskTracker startup may import legacy local files, write machine-local settings, read configured GCS settings, and access Desk365 credentials from the OS credential store. Do not launch a candidate under the owner's production account for smoke testing. The retained candidate directory is private to the owner account, so create a uniquely named temporary handoff directory in `/Users/Shared` and copy only the final DMG before switching accounts. Run this from the repository root in the owner's account:
+TaskTracker startup may import legacy local files, write machine-local settings, read configured GCS settings, and access Desk365 credentials from the OS credential store. The owner accepts a qualified Public build through the normal Homegrown Apps workflow and their existing account/configuration. Build automation must not launch the app, alter production records or integrations, or require a separate macOS account.
 
-```sh
-set -e
-VERSION=$(node -p "require('./version.json').marketingVersion")
-BUILD=$(node -p "require('./version.json').buildNumber")
-OUT="$HOME/Development/Validation/TaskTracker-Public-v${VERSION}-build${BUILD}"
-FINAL_DMG="$OUT/Final/TaskTracker Extreme 3000 v${VERSION} build${BUILD}.dmg"
-HANDOFF_DIR=$(/usr/bin/mktemp -d "/Users/Shared/TaskTracker-Public-${VERSION}-${BUILD}.XXXXXX")
-TEST_DMG="$HANDOFF_DIR/TaskTracker Extreme 3000 v${VERSION} build${BUILD}.dmg"
-/usr/bin/ditto "$FINAL_DMG" "$TEST_DMG"
-/bin/chmod 0644 "$TEST_DMG"
-/bin/chmod 0711 "$HANDOFF_DIR"
-printf 'Temporary DMG: %s\nTemporary handoff directory: %s\n' "$TEST_DMG" "$HANDOFF_DIR"
-```
+The `/Applications/Homegrown Apps` item is a Finder alias to the Homegrown Apps folder in iCloud Drive. The published application keeps the stable filename `TaskTracker Extreme 3000.app`; version-specific app copies belong in retained build storage, not in Homegrown Apps.
 
-The handoff directory starts private while the copy is made. Its final `0711` mode lets the separate account traverse to the exact DMG path without listing the directory. In a separate local macOS account with no sync folder, GCS key/bucket, or Desk365 credential, open the printed DMG path in Finder. Create that account's Applications folder in Terminal with `mkdir -p "$HOME/Applications"`, then drag the app into this home-folder location. Do not use the image's `/Applications` shortcut or install into system `/Applications`. Verify About/version, create synthetic tasks and notes, change local preferences, quit/reopen, and confirm those synthetic values persist. Do not point this account at production shared data or integrations.
+Before replacing the published copy:
 
-After testing, return to the owner's account and remove only the exact temporary handoff directory printed above. Check the assigned path before running the command:
+1. Confirm the current Homegrown Apps bundle is downloaded locally. If Finder offers **Download Now**, wait for it to finish.
+2. In Finder, use **Copy** and **Paste** to preserve the existing `TaskTracker Extreme 3000.app` in the build 50 archive at `/Volumes/5TB External/Development/Builds/TaskTracker Extreme 3000/Public/v2.13.0-build50/Rollback/`. Do not drag the old app out of iCloud Drive; dragging can remove the original from iCloud on all devices.
+3. Verify the rollback copy exists and has the same bundle identifier, marketing version, build number, and contents as the current Homegrown Apps copy. Record any pre-existing signature limitations. Keep the current published copy in place if the rollback copy cannot be preserved and checked.
+4. Quit TaskTracker. Copy the qualified `Final/TaskTracker Extreme 3000 v2.13.0 build50.app` into Homegrown Apps, rename it to the stable `TaskTracker Extreme 3000.app`, and confirm Finder's replace prompt. Wait for iCloud to finish syncing the new app.
+5. Run `sidelark-verify` on the installed stable path with the build 50 Public app manifest. Only then use the app normally to accept its runtime behavior.
 
-```sh
-/bin/rm -rf "/Users/Shared/TaskTracker-Public-VERSION-BUILD.RANDOM"
-```
-
-Replace the example with the exact `Temporary handoff directory` path printed by the first command; do not use a wildcard.
+If publication verification fails, restore the archived application bundle to the stable Homegrown Apps path and verify it there. This rolls back the application bundle only; shared tasks, notes, settings, and integration credentials have separate recovery boundaries. Never reset or migrate those stores as part of app rollback.
 
 ## Release and recovery boundaries
 

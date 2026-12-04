@@ -6,17 +6,16 @@ TaskTracker Extreme 3000
 ## Current Version / Build
 - Version source of truth: `version.json`
 - Current marketing version: `2.13.0`
-- Current build number: `49`
+- Current build number: `50`
 
 ## Overall Status
-Working personal-use Tauri desktop app with a revisioned local/shared JSON data model, secure Desk365 credential storage, explicit shared-storage status reporting, and a checked-in deterministic version/build workflow. The v2.13.0 build 49 universal macOS Public app and DMG have passed centralized signing, Apple notarization, stapling, strict verification, and Gatekeeper assessment; owner runtime acceptance is pending. Since 2.7.0 the app has gained bounded periodic reconciliation that removes deleted and trashed Desk365 tickets from the list, a Newest/A–Z ticket sort toggle, a third Notes section (Short-Term), and fixes for two per-machine preferences that were never actually being persisted.
+Working personal-use Tauri desktop app with a revisioned local/shared JSON data model, secure Desk365 credential storage, explicit shared-storage status reporting, and a checked-in deterministic version/build workflow. The v2.13.0 build 50 Public candidate has been allocated from a clean committed source tree; signing, notarization, stapling, verification, and delivery qualification are in progress. The earlier build 49 passed distribution checks but lacked a complete source digest. Since 2.7.0 the app has gained bounded periodic reconciliation that removes deleted and trashed Desk365 tickets from the list, a Newest/A–Z ticket sort toggle, a third Notes section (Short-Term), and fixes for two per-machine preferences that were never actually being persisted.
 
 ## Current Public Candidate
-- Retained app: `~/Development/Validation/TaskTracker-Public-v2.13.0-build49/Final/TaskTracker Extreme 3000 v2.13.0 build49.app`
-- Retained DMG: `~/Development/Validation/TaskTracker-Public-v2.13.0-build49/Final/TaskTracker Extreme 3000 v2.13.0 build49.dmg`
-- Both artifacts are universal (`arm64` and `x86_64`), Developer ID signed, notarized, stapled, and accepted by the local Public verifier and Gatekeeper.
-- Do not install into the owner's production account or replace the Homegrown Apps copy. Follow `docs/MACOS_PUBLIC_DISTRIBUTION.md` for isolated-account owner testing and acceptance.
-- The last runtime-accepted app remains v2.12.0 (build 47) until the owner accepts this candidate.
+- Candidate output: `~/Development/Validation/TaskTracker-Public-v2.13.0-build50/`
+- Build 50 is reserved and is being qualified from its committed source snapshot; do not reuse its number.
+- Following successful artifact verification, deliver the app to Homegrown Apps under the stable filename `TaskTracker Extreme 3000.app`, preserving the previous app in permanent build storage first. The owner will accept it through normal use.
+- The last recorded runtime-accepted app remains v2.12.0 (build 47) until the owner accepts build 50.
 
 ## What Works Now
 - Sidebar desktop window with tray behavior, global shortcuts, and a quick-add window
@@ -106,7 +105,7 @@ Working personal-use Tauri desktop app with a revisioned local/shared JSON data 
 - GCS service account key grants write access to the bucket; protect the key file like a password
 
 ## Recommended Next Priorities
-1. Owner-test the v2.13.0 build 49 Public candidate in a separate macOS account with synthetic data, following `docs/MACOS_PUBLIC_DISTRIBUTION.md`; accept it before any Homegrown Apps replacement or GitHub Release
+1. Complete build 50 Public qualification, preserve the prior Homegrown Apps app in the external Builds archive, deliver the stable-name app, and obtain owner runtime acceptance through normal use; do not create a GitHub Release
 2. Update every syncing machine to 2.13.0 before relying on Short-Term notes — older builds drop the new field when they save
 3. Smoke-test GCS sync end-to-end: configure credentials, run migrate, verify tasks appear on a second machine
 4. Smoke-test the update check banner on a machine running an older build
